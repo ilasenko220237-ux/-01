@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курсы - Учебный центр</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🎓 Учебный центр "Профи"</h1>
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="courses.html">Курсы</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="course-info">
+        <div class="container">
+            <h2>Информация о курсах</h2>
+            <div class="course-card" id="courseCard">
+                <h3 id="courseName">Копирайтинг и контент-маркетинг</h3>
+                <p class="price" id="coursePrice">10000 руб.</p>
+                <p id="courseDescription">Написание продающих текстов и контент-план</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <div class="container">
+            <h2>Запись на курс</h2>
+            <form id="enrollForm">
+                <label>ФИО:</label>
+                <input type="text" name="fio" required placeholder="Иванов Иван Иванович">
+
+                <label>Телефон:</label>
+                <input type="tel" name="phone" required placeholder="+7(XXX)-XXX-XX-XX">
+
+                <label>Email:</label>
+                <input type="email" name="email" required placeholder="example@mail.ru">
+
+                <label>Выбор курса:</label>
+                <select name="course" id="courseSelect" required>
+                    <option value="">-- Выберите курс --</option>
+                    <option value="0">Копирайтинг и контент-маркетинг</option>
+                    <option value="1">Excel для чайников</option>
+                    <option value="2">Английский за 3 месяца</option>
+                    <option value="3">Python-разработчик</option>
+                    <option value="4">SMM-менеджер</option>
+                    <option value="5">Веб-дизайн в Figma</option>
+                    <option value="6">SQL для анализа данных</option>
+                </select>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" name="agree" required>
+                    Согласен на обработку персональных данных
+                </label>
+
+                <button type="submit">Записаться</button>
+            </form>
+            <div id="successMessage" style="display:none; text-align:center; padding:20px; background:#d4edda; border:1px solid #c3e6cb; border-radius:10px; margin-top:20px;">
+                <h3 style="color:#155724; margin-bottom:10px;">✅ Спасибо за запись!</h3>
+                <p style="color:#155724;">Мы свяжемся с вами в ближайшее время.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2>Контакты</h2>
+            <p>📍 ул. Солнечная, 17</p>
+            <p>📞 +7(915) 333-22-11</p>
+            <p>✉️ sun17@list.ru</p>
+        </div>
+    </footer>
+
+    <script>
+        // Данные о курсах из базы данных
+        const coursesData = [
+            {name: 'Копирайтинг и контент-маркетинг', price: '10000 руб.', description: 'Написание продающих текстов и контент-план'},
+            {name: 'Excel для чайников', price: '5000 руб.', description: 'Обучение работе с таблицами с нуля до продвинутого уровня'},
+            {name: 'Английский за 3 месяца', price: '15000 руб.', description: 'Интенсивный разговорный курс для путешествий'},
+            {name: 'Python-разработчик', price: '45000 руб.', description: 'Полный цикл обучения от основ до создания веб-приложений'},
+            {name: 'SMM-менеджер', price: '12000 руб.', description: 'Ведение соцсетей, создание контента и таргетинг'},
+            {name: 'Веб-дизайн в Figma', price: '18000 руб.', description: 'Создание макетов сайтов и мобильных приложений'},
+            {name: 'SQL для анализа данных', price: '17000 руб.', description: 'Запросы, выборка и работа с базами данных'}
+        ];
+
+        // Маска для телефона
+        const phoneInput = document.querySelector('input[name="phone"]');
+        phoneInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 0) {
+                if (value[0] === '7' || value[0] === '8') {
+                    value = value.substring(1);
+                }
+                let formattedValue = '+7';
+                if (value.length > 0) {
+                    formattedValue += '(' + value.substring(0, 3);
+                }
+                if (value.length >= 3) {
+                    formattedValue += ')-' + value.substring(3, 6);
+                }
+                if (value.length >= 6) {
+                    formattedValue += '-' + value.substring(6, 8);
+                }
+                if (value.length >= 8) {
+                    formattedValue += '-' + value.substring(8, 10);
+                }
+                e.target.value = formattedValue;
+            }
+        });
+
+        // Обновление информации о курсе при выборе
+        const courseSelect = document.getElementById('courseSelect');
+        const courseName = document.getElementById('courseName');
+        const coursePrice = document.getElementById('coursePrice');
+        const courseDescription = document.getElementById('courseDescription');
+        const courseCard = document.getElementById('courseCard');
+
+        courseSelect.addEventListener('change', function() {
+            const selectedIndex = this.value;
+            if (selectedIndex !== '' && coursesData[selectedIndex]) {
+                const course = coursesData[selectedIndex];
+                courseName.textContent = course.name;
+                coursePrice.textContent = course.price;
+                courseDescription.textContent = course.description;
+                courseCard.style.display = 'block';
+            }
+        });
+
+        // Обработка отправки формы
+        const form = document.getElementById('enrollForm');
+        const successMessage = document.getElementById('successMessage');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Собираем данные формы
+            const formData = {
+                fio: form.querySelector('[name="fio"]').value,
+                phone: form.querySelector('[name="phone"]').value,
+                email: form.querySelector('[name="email"]').value,
+                course: form.querySelector('[name="course"]').value,
+                agree: form.querySelector('[name="agree"]').checked
+            };
+            
+            // Здесь можно добавить отправку на сервер через fetch/AJAX
+            console.log('Заявка:', formData);
+            
+            // Показываем сообщение об успехе
+            form.style.display = 'none';
+            successMessage.style.display = 'block';
+            
+            // Очищаем форму
+            form.reset();
+        });
+    </script>
+</body>
+</html>

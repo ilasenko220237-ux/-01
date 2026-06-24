@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учебный центр - Главная</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🎓 Учебный центр "Профи"</h1>
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="courses.html">Курсы</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="advantages">
+        <div class="container">
+            <h2>Наши преимущества</h2>
+            <div class="advantages-list">
+                <div class="advantage-item">
+                    <h3>👨‍🏫 Квалифицированные педагоги</h3>
+                    <p>Курсы ведут квалифицированные педагоги, многие из которых имеют опыт работы за рубежом или являются носителями языка.</p>
+                </div>
+                <div class="advantage-item">
+                    <h3>📅 Удобный график</h3>
+                    <p>Возможность выбора удобного графика занятий в группах с комфортной наполняемостью (10 человек) или заниматься индивидуально.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews">
+        <div class="container">
+            <h2>Отзывы наших студентов</h2>
+            <div class="slider">
+                <div class="slide active">
+                    <p class="review-text">"Отличные курсы! Преподаватели профессионалы своего дела. Рекомендую всем!"</p>
+                    <p class="review-author">— Анна К.</p>
+                </div>
+                <div class="slide">
+                    <p class="review-text">"Прошла курс копирайтинга, теперь работаю удаленно. Спасибо!"</p>
+                    <p class="review-author">— Мария С.</p>
+                </div>
+                <div class="slide">
+                    <p class="review-text">"Удобный график, комфортная группа. Всё понравилось!"</p>
+                    <p class="review-author">— Дмитрий В.</p>
+                </div>
+            </div>
+            <div class="slider-controls">
+                <button onclick="prevSlide()">◀</button>
+                <button onclick="nextSlide()">▶</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2>Контакты</h2>
+            <p>📍 ул. Солнечная, 17</p>
+            <p>📞 +7(915) 333-22-11</p>
+            <p>✉️ sun17@list.ru</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function showSlide(n) {
+            slides.forEach(s => s.classList.remove('active'));
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        
+        function nextSlide() { showSlide(currentSlide + 1); }
+        function prevSlide() { showSlide(currentSlide - 1); }
+    </script>
+</body>
+</html>
